@@ -83,8 +83,6 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;z-index:99;top:0;left:0;right:0;background:#B3261E;color:#fff;font:15px/1.5 system-ui,sans-serif;padding:8px 12px;text-align:center">جارٍ تشغيل الألعاب… نسخة ١٠</div>
-<script>window.onerror=function(m,u,l){var b=document.getElementById('boot');if(b){b.hidden=false;b.textContent='⚠ تعذر تشغيل الألعاب: '+m+' (سطر '+l+') · نسخة ١٠'}};</script>
 <div id="app">
   <header class="top">
     <button class="back btn" id="backBtn" type="button" hidden>🏠 الرئيسية</button>
@@ -289,49 +287,17 @@ var ITEMS=[
 ['v','🚗','سيارة','car','سَيَّارَة'],['v','✈️','طائرة','airplane','طَائِرَة'],['v','🚌','حافلة','bus','حَافِلَة'],['v','🚲','دراجة','bicycle','دَرَّاجَة'],['v','⛵','قارب','sailboat','قَارِب'],['v','🚆','قطار','train','قِطَار'],['v','🚢','سفينة','ship','سَفِينَة'],['v','🚁','مروحية','helicopter','مِرْوَحِيَّة'],['v','🚀','صاروخ','rocket','صَارُوخ'],['v','🚚','شاحنة','truck','شَاحِنَة'],
 ['n','☀️','شمس','sun','شَمْس'],['n','🌕','قمر','moon','قَمَر'],['n','🌙','هلال','crescent','هِلَال'],['n','⭐','نجمة','star','نَجْمَة'],['n','🌸','زهرة','flower','زَهْرَة'],['n','🌳','شجرة','tree','شَجَرَة'],['n','☁️','سحابة','cloud','سَحَابَة'],['n','🌧️','مطر','rain','مَطَر'],['n','⛰️','جبل','mountain','جَبَل'],['n','⛄','ثلج','snowman','ثَلْج'],['n','🔥','نار','fire','نَار'],['n','🌈','قوس قزح','rainbow','قَوْسُ قُزَح'],['n','🌊','بحر','wave','بَحْر'],
 ['t','🏠','بيت','house','بَيْت'],['t','📖','كتاب','book','كِتَاب'],['t','⚽','كرة','ball','كُرَة'],['t','🎈','بالون','balloon','بَالُون'],['t','⏰','ساعة','clock','سَاعَة'],['t','📱','هاتف','phone','هَاتِف'],['t','🔑','مفتاح','key','مِفْتَاح'],['t','☂️','مظلة','umbrella','مِظَلَّة'],['t','🎩','قبعة','hat','قُبَّعَة'],['t','👟','حذاء','shoe','حِذَاء'],['t','👓','نظارة','glasses','نَظَّارَة'],['t','🪑','كرسي','chair','كُرْسِي'],['t','🥄','ملعقة','spoon','مِلْعَقَة'],['t','✏️','قلم','pencil','قَلَم'],['t','🎁','هدية','gift','هَدِيَّة'],['t','👑','تاج','crown','تَاج'],
-['c','🔴','أحمر','red','أَحْمَر'],['c','🔵','أزرق','blue','أَزْرَق'],['c','🟢','أخضر','green','أَخْضَر'],['c','🟡','أصفر','yellow','أَصْفَر'],['c','🟠','برتقالي','orange color','بُرْتُقَالِيّ'],['c','🟣','بنفسجي','purple','بَنَفْسَجِيّ'],['c','⚫','أسود','black','أَسْوَد'],['c','⚪','أبيض','white','أَبْيَض'],['c','🟤','بني','brown','بُنِّيّ'],
-['a','🐯','نمر','tiger','نَمِر'],['a','🐺','ذئب','wolf','ذِئْب'],['a','🦊','ثعلب','fox','ثَعْلَب'],['a','🐼','باندا','panda','بَانْدَا'],['a','🐨','كوالا','koala','كُوَالَا'],['a','🐸','ضفدع','frog','ضِفْدَع'],['a','🐍','ثعبان','snake','ثُعْبَان'],['a','🦓','حمار وحشي','zebra','حِمَار وَحْشِيّ'],['a','🦌','غزال','deer','غَزَال'],['a','🐿️','سنجاب','squirrel','سِنْجَاب'],['a','🦔','قنفذ','hedgehog','قُنْفُذ'],['a','🐊','تمساح','crocodile','تِمْسَاح'],['a','🦘','كنغر','kangaroo','كَنْغَر'],['a','🐐','ماعز','goat','مَاعِز'],['a','🐭','فأر','mouse','فَأْر'],['a','🐹','هامستر','hamster','هَامْسْتَر'],['a','🦏','وحيد القرن','rhino','وَحِيدُ الْقَرْن'],['a','🦛','فرس النهر','hippo','فَرَسُ النَّهْر'],['a','🦇','خفاش','bat','خُفَّاش'],['a','🐃','جاموس','buffalo','جَامُوس'],['a','🦙','لاما','llama','لَامَا'],['a','🦖','ديناصور','dinosaur','دِينَاصُور'],
-['b','🐓','ديك','rooster','دِيك'],['b','🦃','ديك رومي','turkey','دِيك رُومِيّ'],['b','🦉','بومة','owl','بُومَة'],['b','🦅','نسر','eagle','نَسْر'],['b','🦜','ببغاء','parrot','بَبَّغَاء'],['b','🦢','بجعة','swan','بَجَعَة'],['b','🕊️','حمامة','dove','حَمَامَة'],['b','🦚','طاووس','peacock','طَاوُوس'],['b','🦩','فلامنغو','flamingo','فَلَامِينْغُو'],['b','🐤','كتكوت','chick','كُتْكُوت'],['b','🐞','دعسوقة','ladybug','دُعْسُوقَة'],['b','🐜','نملة','ant','نَمْلَة'],['b','🕷️','عنكبوت','spider','عَنْكَبُوت'],['b','🦂','عقرب','scorpion','عَقْرَب'],['b','🐌','حلزون','snail','حَلَزُون'],['b','🐛','دودة','caterpillar','دُودَة'],['b','🦗','جندب','cricket','جُنْدُب'],['b','🦟','بعوضة','mosquito','بَعُوضَة'],
-['s','🐙','أخطبوط','octopus','أُخْطُبُوط'],['s','🐬','دلفين','dolphin','دُلْفِين'],['s','🐳','حوت','whale','حُوت'],['s','🦈','قرش','shark','قِرْش'],['s','🦀','سلطعون','crab','سَلَطْعُون'],['s','🦐','روبيان','shrimp','رُوبْيَان'],['s','🐠','سمكة ملونة','tropical fish','سَمَكَة مُلَوَّنَة'],['s','🐡','سمكة منتفخة','pufferfish','سَمَكَة مُنْتَفِخَة'],['s','🐚','صدفة','shell','صَدَفَة'],['s','🦞','كركند','lobster','كَرْكَنْد'],['s','🦑','حبار','squid','حِبَّار'],
-['f','🍐','كمثرى','pear','كُمَّثْرَى'],['f','🥭','مانجو','mango','مَانْجُو'],['f','🥝','كيوي','kiwi','كِيوِي'],['f','🥥','جوز الهند','coconut','جَوْزُ الْهِنْد'],['f','🍈','شمام','melon','شَمَّام'],['f','🥑','أفوكادو','avocado','أَفُوكَادُو'],
-['g','🍆','باذنجان','eggplant','بَاذِنْجَان'],['g','🥒','خيار','cucumber','خِيَار'],['g','🌶️','فلفل','chili pepper','فُلْفُل'],['g','🥦','بروكلي','broccoli','بُرُوكْلِي'],['g','🧅','بصل','onion','بَصَل'],['g','🧄','ثوم','garlic','ثُوم'],['g','🍄','فطر','mushroom','فُطْر'],['g','🥬','خس','lettuce','خَسّ'],['g','🎃','يقطين','pumpkin','يَقْطِين'],['g','🍠','بطاطا حلوة','sweet potato','بَطَاطَا حُلْوَة'],['g','🥜','فول سوداني','peanut','فُول سُودَانِيّ'],['g','🌰','كستناء','chestnut','كَسْتَنَاء'],
-['v','🚓','سيارة شرطة','police car','سَيَّارَةُ شُرْطَة'],['v','🚑','إسعاف','ambulance','إِسْعَاف'],['v','🚒','سيارة إطفاء','fire truck','سَيَّارَةُ إِطْفَاء'],['v','🚜','جرار','tractor','جَرَّار'],['v','🏍️','دراجة نارية','motorcycle','دَرَّاجَة نَارِيَّة'],['v','🛵','سكوتر','scooter','سْكُوتَر'],['v','🚕','تاكسي','taxi','تَاكْسِي'],['v','🚤','زورق','speedboat','زَوْرَق'],['v','🚂','قاطرة','locomotive','قَاطِرَة'],['v','🚡','تلفريك','cable car','تِلْفِرِيك'],['v','🛸','صحن طائر','flying saucer','صَحْنٌ طَائِر'],['v','🏎️','سيارة سباق','race car','سَيَّارَةُ سِبَاق'],['v','🚇','مترو','metro','مِتْرُو'],
-['n','🌻','عباد الشمس','sunflower','عَبَّادُ الشَّمْس'],['n','🌹','وردة','rose','وَرْدَة'],['n','🌴','نخلة','palm tree','نَخْلَة'],['n','🌵','صبار','cactus','صَبَّار'],['n','🍁','ورقة شجر','maple leaf','وَرَقَةُ شَجَر'],['n','⚡','برق','lightning','بَرْق'],['n','❄️','ندفة ثلج','snowflake','نَدْفَةُ ثَلْج'],['n','🌪️','إعصار','tornado','إِعْصَار'],['n','🌋','بركان','volcano','بُرْكَان'],['n','🏝️','جزيرة','island','جَزِيرَة'],['n','🏜️','صحراء','desert','صَحْرَاء'],['n','🌍','الأرض','earth','الْأَرْض'],['n','☄️','مذنب','comet','مُذَنَّب'],['n','🌅','شروق','sunrise','شُرُوق'],['n','🌃','ليل','night','لَيْل'],['n','🌱','نبتة','seedling','نَبْتَة'],['n','🌿','عشب','herb','عُشْب'],['n','🌾','سنبلة','wheat','سُنْبُلَة'],['n','🌷','توليب','tulip','تُولِيب'],['n','💧','قطرة','drop','قَطْرَة'],
-['t','🛏️','سرير','bed','سَرِير'],['t','🚪','باب','door','بَاب'],['t','🖼️','لوحة','picture','لَوْحَة'],['t','💡','مصباح','light bulb','مِصْبَاح'],['t','🔦','كشاف','flashlight','كَشَّاف'],['t','📷','كاميرا','camera','كَامِيرَا'],['t','🎧','سماعات','headphones','سَمَّاعَات'],['t','💻','حاسوب','laptop','حَاسُوب'],['t','📺','تلفاز','television','تِلْفَاز'],['t','📻','راديو','radio','رَادْيُو'],['t','🔔','جرس','bell','جَرَس'],['t','🧸','دبدوب','teddy bear','دُبْدُوب'],['t','🎒','حقيبة مدرسية','school bag','حَقِيبَة مَدْرَسِيَّة'],['t','🔨','مطرقة','hammer','مِطْرَقَة'],['t','✂️','مقص','scissors','مِقَصّ'],['t','📏','مسطرة','ruler','مِسْطَرَة'],['t','🖌️','فرشاة','paintbrush','فُرْشَاة'],['t','🧲','مغناطيس','magnet','مِغْنَاطِيس'],['t','🔭','تلسكوب','telescope','تِلِسْكُوب'],['t','🧭','بوصلة','compass','بُوصَلَة'],['t','🕯️','شمعة','candle','شَمْعَة'],['t','🍽️','طبق','plate','طَبَق'],['t','🚿','دش','shower','دُشّ'],['t','🧼','صابون','soap','صَابُون'],['t','🧩','أحجية','puzzle','أُحْجِيَّة'],['t','🎲','نرد','dice','نَرْد'],
-['h','👁️','عين','eye','عَيْن'],['h','👂','أذن','ear','أُذُن'],['h','👃','أنف','nose','أَنْف'],['h','👄','فم','mouth','فَم'],['h','👅','لسان','tongue','لِسَان'],['h','🦷','سن','tooth','سِنّ'],['h','✋','يد','hand','يَد'],['h','🦶','قدم','foot','قَدَم'],['h','🦴','عظمة','bone','عَظْمَة'],['h','🧠','دماغ','brain','دِمَاغ'],['h','💪','عضلة','muscle','عَضَلَة'],['h','👶','طفل','baby','طِفْل'],['h','👦','ولد','boy','وَلَد'],['h','👧','بنت','girl','بِنْت'],['h','👨','رجل','man','رَجُل'],['h','👩','امرأة','woman','امْرَأَة'],['h','👴','جد','grandfather','جَدّ'],['h','👵','جدة','grandmother','جَدَّة'],['h','❤️','قلب','heart','قَلْب'],
-['d','🍞','خبز','bread','خُبْز'],['d','🧀','جبن','cheese','جُبْن'],['d','🥚','بيضة','egg','بَيْضَة'],['d','🥛','حليب','milk','حَلِيب'],['d','🍯','عسل','honey','عَسَل'],['d','🍚','أرز','rice','أَرُزّ'],['d','🍕','بيتزا','pizza','بِيتْزَا'],['d','🍔','برغر','burger','بُرْغَر'],['d','🍟','بطاطس مقلية','french fries','بَطَاطِس مَقْلِيَّة'],['d','🥩','لحم','meat','لَحْم'],['d','🍝','معكرونة','pasta','مَعْكَرُونَة'],['d','🍦','آيس كريم','ice cream','آيْس كْرِيم'],['d','🍰','كعكة','cake','كَعْكَة'],['d','🍪','بسكويت','cookie','بَسْكُوِيت'],['d','🍫','شوكولاتة','chocolate','شُوكُولَاتَة'],['d','🍬','حلوى','candy','حَلْوَى'],['d','🍩','دونات','donut','دُونَات'],['d','🥐','كرواسون','croissant','كْرُوَاسُون'],['d','🍿','فشار','popcorn','فُشَار'],['d','🍹','عصير','juice','عَصِير'],['d','☕','قهوة','coffee','قَهْوَة'],['d','🍵','شاي','tea','شَاي'],['d','🥪','ساندويتش','sandwich','سَانْدْوِتْش'],['d','🥗','سلطة','salad','سَلَطَة'],
-['j','👮','شرطي','police officer','شُرْطِيّ'],['j','👷','عامل بناء','builder','عَامِل بِنَاء'],['j','🤴','أمير','prince','أَمِير'],['j','👸','أميرة','princess','أَمِيرَة'],['j','🧙','ساحر','wizard','سَاحِر'],['j','🧚','جنية','fairy','جِنِّيَّة'],['j','🤖','روبوت','robot','رُوبُوت'],['j','👽','فضائي','alien','فَضَائِيّ'],['j','🧜','حورية البحر','mermaid','حُورِيَّةُ الْبَحْر'],
-['k','👕','قميص','shirt','قَمِيص'],['k','👖','بنطال','pants','بَنْطَلُون'],['k','👗','فستان','dress','فُسْتَان'],['k','🧦','جوارب','socks','جَوَارِب'],['k','🧤','قفازات','gloves','قُفَّازَات'],['k','🧣','وشاح','scarf','وِشَاح'],['k','👔','ربطة عنق','tie','رَبْطَةُ عُنُق'],['k','🧢','كاب','cap','كَاب'],['k','👜','حقيبة يد','handbag','حَقِيبَةُ يَد'],['k','💍','خاتم','ring','خَاتَم'],['k','⌚','ساعة يد','watch','سَاعَةُ يَد'],['k','🧥','معطف','coat','مِعْطَف'],
-['p','🏫','مدرسة','school','مَدْرَسَة'],['p','🏥','مستشفى','hospital','مُسْتَشْفَى'],['p','🕌','مسجد','mosque','مَسْجِد'],['p','🕋','الكعبة','kaaba','الْكَعْبَة'],['p','🏪','دكان','shop','دُكَّان'],['p','🏰','قلعة','castle','قَلْعَة'],['p','🏭','مصنع','factory','مَصْنَع'],['p','🌉','جسر','bridge','جِسْر'],['p','🎡','دولاب الهواء','ferris wheel','دُولَابُ الْهَوَاء'],['p','⛺','خيمة','tent','خَيْمَة'],['p','🏖️','شاطئ','beach','شَاطِئ'],['p','⛽','محطة وقود','gas station','مَحَطَّةُ وُقُود'],['p','🚦','إشارة مرور','traffic light','إِشَارَةُ مُرُور'],['p','🏢','مبنى','building','مَبْنَى'],['p','🏟️','ملعب','stadium','مَلْعَب'],['p','🎪','سيرك','circus','سِيرْك'],
-['m','🏀','كرة السلة','basketball','كُرَةُ السَّلَّة'],['m','🎾','تنس','tennis','تِنِس'],['m','🏐','كرة طائرة','volleyball','كُرَة طَائِرَة'],['m','🏊','سباحة','swimming','سِبَاحَة'],['m','🏆','كأس','trophy','كَأْس'],['m','🥇','ميدالية','medal','مِيدَالِيَّة'],['m','🎯','هدف','target','هَدَف'],['m','🎸','جيتار','guitar','جِيتَار'],['m','🎹','بيانو','piano','بِيَانُو'],['m','🥁','طبل','drum','طَبْل'],['m','🎺','بوق','trumpet','بُوق'],['m','🎻','كمان','violin','كَمَان'],['m','🎤','ميكروفون','microphone','مِيكْرُوفُون'],['m','🎨','لوحة ألوان','paint palette','لَوْحَةُ أَلْوَان']
+['c','🔴','أحمر','red','أَحْمَر'],['c','🔵','أزرق','blue','أَزْرَق'],['c','🟢','أخضر','green','أَخْضَر'],['c','🟡','أصفر','yellow','أَصْفَر'],['c','🟠','برتقالي','orange','بُرْتُقَالِيّ'],['c','🟣','بنفسجي','purple','بَنَفْسَجِيّ'],['c','⚫','أسود','black','أَسْوَد'],['c','⚪','أبيض','white','أَبْيَض'],['c','🟤','بني','brown','بُنِّيّ']
 ];
-var WCN={a:'حيوانات',b:'طيور وحشرات',s:'حيوانات البحر',f:'فواكه وخضار',g:'خضار',v:'مواصلات',n:'الطبيعة',t:'أشياء حولنا',h:'الجسم والعائلة',d:'الطعام',j:'شخصيات',k:'ملابس',p:'أماكن',m:'رياضة وموسيقى',c:'الألوان',x:'منوعات'};
-var WORD_CATS=['a','f','v','n','t','b','g','d','h','s','p','k','m','j','c'];
-var WN=8;
-/* كل مرحلة ٨ كلمات جديدة، ولا تتكرر أي كلمة قبل أن تنتهي كل الكلمات، ثم تعاد بتجميعات مختلفة */
-function wordChunks(pass){
-  var chunks=[],left=[];
-  WORD_CATS.forEach(function(c){
-    var list=ITEMS.filter(function(x){return x[0]===c});
-    var sh=pass*3%Math.max(1,list.length);list=list.slice(sh).concat(list.slice(0,sh));
-    var i=0;for(;i+WN<=list.length;i+=WN)chunks.push({c:c,items:list.slice(i,i+WN)});
-    left=left.concat(list.slice(i));
-  });
-  for(var k=0;k+WN<=left.length;k+=WN)chunks.push({c:'x',items:left.slice(k,k+WN)});
-  /* تدوير الأقسام حتى تتنوع المراحل المتتالية */
-  var by={},order=[];chunks.forEach(function(ch){(by[ch.c]=by[ch.c]||[]).push(ch)});
-  Object.keys(by).forEach(function(k){order.push(k)});
-  var out=[],more=true;while(more){more=false;order.forEach(function(k){if(by[k].length){out.push(by[k].shift());more=true}})}
-  return out;
-}
-var WPASSES=[wordChunks(0),wordChunks(1),wordChunks(2)];
+var WCATS=['a','f','v','n','t','c'],WCN={a:'حيوانات',f:'فواكه وخضار',v:'مواصلات',n:'الطبيعة',t:'أشياء حولنا',c:'الألوان'};
 function wcfg(i){
-  var n0=WPASSES[0].length,pass=Math.floor(i/n0),ch=WPASSES[Math.min(pass,2)][i%n0];
-  var cnt=0;for(var k=0;k<=i;k++){var c2=WPASSES[Math.min(Math.floor(k/n0),2)][k%n0].c;if(c2===ch.c)cnt++}
-  return {n:WCN[ch.c]+' '+arN(cnt),c:ch.c,items:ch.items,o:i<12?3:(i<36?4:(i<70?5:6)),hide:i%10===9};
+  var c,n;
+  if(i<60){c=WCATS[i%6];n=WCN[c]+' '+arN(Math.floor(i/6)+1)}
+  else{c='afvnt';n='تحدي '+arN(i-59)}
+  return {n:n,c:c,o:i<12?3:(i<36?4:(i<70?5:6)),hide:i%10===9};
 }
 var WLV=[];for(var wi=0;wi<100;wi++)WLV.push(wcfg(wi));
-
+var WN=8;
 var W={mode:store.get('kp_wmode','ar'),lv:0,q:0,good:0,order:[],cur:null,tried:false,busy:false,pool:[]};
 function wkey(){return 'w'+W.mode}
 function wordOf(it){return W.mode==='ar'?it[2]:it[3]}
@@ -344,8 +310,8 @@ function wordsMenu(){
 }
 function wordsStart(i){
   W.lv=i;W.q=0;W.good=0;var L=WLV[i];
-  W.pool=ITEMS;
-  W.order=shuffle(L.items.slice());
+  W.pool=ITEMS.filter(function(x){return L.c.indexOf(x[0])>=0});
+  W.order=shuffle(W.pool.slice());
   $('#wmenu').hidden=true;$('#wres').hidden=true;$('#wplay').hidden=false;
   wordsRender();
 }
@@ -354,8 +320,8 @@ function wordsRender(){
   var L=WLV[W.lv],it=W.order[W.q];W.cur=it;W.tried=false;W.busy=false;
   $('#wprog').textContent='المرحلة '+(W.lv+1)+' · '+(W.q+1)+' / '+WN;
   $('#wword').textContent=(L.hide&&canSpeak(W.mode))?(W.mode==='ar'?'اسمع':'Listen'):wordOf(it);
-  var same=shuffle(ITEMS.filter(function(x){return x!==it&&x[0]===it[0]&&x[1]!==it[1]}));
-  var others=same.concat(shuffle(ITEMS.filter(function(x){return x[0]!==it[0]&&x[1]!==it[1]})));
+  var others=shuffle(W.pool.filter(function(x){return x!==it}));
+  if(others.length<L.o-1)others=others.concat(shuffle(ITEMS.filter(function(x){return x!==it&&others.indexOf(x)<0})));
   var opts=shuffle(others.slice(0,L.o-1).concat([it]));
   var box=$('#wopts');box.innerHTML='';box.className='opts'+(L.o>=6?' n6':'');
   opts.forEach(function(o){
@@ -380,8 +346,7 @@ function wordsEnd(){
 }
 
 /* ===== الذاكرة ===== */
-var POOL=(function(){var by={},ks=[],seen={},out=[];ITEMS.forEach(function(x){if(x[0]==='c'||seen[x[1]])return;seen[x[1]]=1;if(!by[x[0]]){by[x[0]]=[];ks.push(x[0])}by[x[0]].push(x[1])});
-  var more=true;while(more){more=false;ks.forEach(function(k){if(by[k].length){out.push(by[k].shift());more=true}})}return out})();
+var POOL=ITEMS.filter(function(x){return x[0]!=='c'}).map(function(x){return x[1]});
 var ML=[];for(var mi=0;mi<100;mi++)ML.push([3,4,5,6,8,10,10][Math.min(6,Math.floor(mi/15))]);
 var MCOLS={3:3,4:4,5:5,6:4,8:4,10:5};
 var M={lv:0,pairs:3,first:null,lock:false,moves:0,found:0};
@@ -393,8 +358,7 @@ function memoryStart(i){
   M.lv=i;M.pairs=ML[i];M.first=null;M.lock=false;M.moves=0;M.found=0;
   $('#mmenu').hidden=true;$('#mres').hidden=true;$('#mprog').hidden=false;$('#mgrid').hidden=false;
   memProg();
-  var off=0;for(var z=0;z<i;z++)off+=ML[z];var picked=[];for(var q=0;q<M.pairs;q++)picked.push(POOL[(off+q)%POOL.length]);
-  var cards=shuffle(picked.reduce(function(a,e){return a.concat([e,e])},[]));
+  var cards=shuffle(shuffle(POOL.slice()).slice(0,M.pairs).reduce(function(a,e){return a.concat([e,e])},[]));
   var g=$('#mgrid');g.innerHTML='';g.style.gridTemplateColumns='repeat('+MCOLS[M.pairs]+',1fr)';
   cards.forEach(function(e){
     var b=document.createElement('button');b.type='button';b.className='mc';b.textContent='❓';b.setAttribute('data-e',e);
@@ -607,4 +571,47 @@ function bindDraw(){
     cx.strokeStyle=D.tool==='erase'?'#fff':D.color;cx.lineWidth=D.tool==='erase'?D.size*1.6:D.size;cx.lineCap='round';cx.lineJoin='round';
     var evs=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];if(!evs.length)evs=[e];
     cx.beginPath();cx.moveTo(lx,ly);
-    for(var q=0;q<evs.length;q++
+    for(var q=0;q<evs.length;q++){var p=pos(evs[q]);cx.lineTo(p[0],p[1]);lx=p[0];ly=p[1]}
+    cx.stroke();
+  });
+  function end(){drawing=false}
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+}
+
+/* ===== وقت اللعب والوالدان ===== */
+function dayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+var used=store.get('kp_use_'+dayKey(),0);
+function limitSecs(){var l=store.get('kp_limit',0);if(!l)return 0;return (l+store.get('kp_extra_'+dayKey(),0))*60}
+function checkTime(){var ls=limitSecs();if(ls&&used>=ls&&$('#timeup').hidden){$('#timeup').hidden=false;try{speechSynthesis.cancel()}catch(e){}}}
+setInterval(function(){
+  if(document.visibilityState!=='visible'||!$('#timeup').hidden)return;
+  used++;if(used%5===0)store.set('kp_use_'+dayKey(),used);checkTime();
+},1000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible')store.set('kp_use_'+dayKey(),used)});
+var gateCb=null,gateAns=0;
+function openGate(cb){
+  var a=rnd(6,9),b=rnd(6,9);gateAns=a*b;gateCb=cb;$('#gq').textContent='كم ناتج '+a+' × '+b+' ؟';$('#ga').value='';$('#gerr').textContent='';$('#gate').hidden=false;setTimeout(function(){$('#ga').focus()},100);
+}
+$('#gno').onclick=function(){$('#gate').hidden=true};
+$('#gok').onclick=function(){
+  if(parseInt($('#ga').value,10)===gateAns){$('#gate').hidden=true;var cb=gateCb;gateCb=null;if(cb)cb()}
+  else{$('#gerr').textContent='الجواب غير صحيح';$('#ga').value=''}
+};
+function renderSettings(){
+  var l=store.get('kp_limit',0);
+  $('#usage').textContent='لعب اليوم: '+Math.floor(used/60)+' دقيقة'+(l?' من '+(l+store.get('kp_extra_'+dayKey(),0))+' دقيقة':'');
+  var box=$('#limits');box.innerHTML='';
+  [[0,'بدون حد'],[15,'15 دقيقة'],[30,'30 دقيقة'],[45,'45 دقيقة'],[60,'60 دقيقة'],[90,'90 دقيقة']].forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.className='chip'+(o[0]===l?' on':'');b.textContent=o[1];
+    b.onclick=function(){store.set('kp_limit',o[0]);store.set('kp_extra_'+dayKey(),0);renderSettings()};box.appendChild(b);
+  });
+}
+$('#parentBtn').onclick=function(){openGate(function(){renderSettings();$('#settings').hidden=false})};
+$('#setClose').onclick=function(){$('#settings').hidden=true;checkTime()};
+$('#tuParent').onclick=function(){openGate(function(){store.set('kp_extra_'+dayKey(),store.get('kp_extra_'+dayKey(),0)+10);$('#timeup').hidden=true;toast('أُضيفت 10 دقائق')})};
+checkTime();
+show('home');
+})();
+</script>
+</body>
+</html>
