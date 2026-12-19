@@ -190,14 +190,30 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 <script>
 (function(){
 'use strict';
+window.addEventListener('error',function(e){try{var t=document.getElementById('toast');if(t){t.textContent='⚠ '+(e.message||'خطأ')+' @'+(e.lineno||'');t.hidden=false}}catch(x){}});
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function toast(t){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},1400)}
-function speak(t,l){setTimeout(function(){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=l==='ar'?'ar-SA':'en-US';u.rate=.8;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}},60)}
+/* ===== الصوت: نطق الجوال إن وجد + نغمات مستقلة تعمل على كل جهاز ===== */
+var TTS={voices:[],has:{ar:false,en:false}};
+function loadVoices(){try{var v=speechSynthesis.getVoices()||[];TTS.voices=v;TTS.has.ar=v.some(function(x){return /^ar/i.test(x.lang)});TTS.has.en=v.some(function(x){return /^en/i.test(x.lang)})}catch(e){}}
+try{if(window.speechSynthesis){loadVoices();if('onvoiceschanged' in speechSynthesis)speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,800);setTimeout(loadVoices,2500)}}catch(e){}
+function canSpeak(l){return !!(window.speechSynthesis&&TTS.has[l==='ar'?'ar':'en'])}
+function voiceFor(l){var re=l==='ar'?/^ar/i:/^en/i,best=null;TTS.voices.forEach(function(v){if(re.test(v.lang)&&(!best||(l==='en'&&/en[-_]US/i.test(v.lang))||(l==='ar'&&/ar[-_]SA/i.test(v.lang))))best=v});return best}
+function speak(t,l){setTimeout(function(){try{
+  if(!canSpeak(l))return;
+  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel()}
+  var u=new SpeechSynthesisUtterance(t),v=voiceFor(l);if(v){u.voice=v;u.lang=v.lang}else u.lang=l==='ar'?'ar-SA':'en-US';
+  u.rate=.85;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}},120)}
+var AC=null;
+function audioCtx(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function tone(f,d,t0,type,vol){var a=audioCtx();if(!a)return;try{var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(t0||0);o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+0.05)}catch(e){}}
+function sfx(k){if(k==='ok'){tone(660,.14,0);tone(880,.14,.12);tone(1175,.22,.24)}else if(k==='bad'){tone(220,.22,0,'triangle',.22);tone(165,.26,.15,'triangle',.22)}else if(k==='win'){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.2,i*.11)})}else if(k==='pop'){tone(900,.07,0,'sine',.2);tone(1300,.08,.05,'sine',.18)}else if(k==='flip'){tone(520,.06,0,'sine',.15)}}
+['pointerdown','touchstart','click','keydown'].forEach(function(ev){document.addEventListener(ev,function(){audioCtx()},{once:true,passive:true})});
 function arN(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
-function praise(){var a=['أَحْسَنْت','مُمْتَاز','رَائِع','بِرَافُو'];speak(a[rnd(0,3)],'ar')}
+function praise(){sfx('ok');var a=['أَحْسَنْت','مُمْتَاز','رَائِع','بِرَافُو'];speak(a[rnd(0,3)],'ar')}
 function confetti(){
   var e=['⭐','🎉','✨','🎈','🌟'];
   for(var i=0;i<26;i++){var s=document.createElement('span');s.className='cf';s.textContent=e[i%5];s.style.left=rnd(2,94)+'%';s.style.setProperty('--t',(1.6+Math.random()*1.4).toFixed(1)+'s');s.style.setProperty('--r',rnd(-360,360)+'deg');s.style.animationDelay=(Math.random()*.5).toFixed(2)+'s';document.body.appendChild(s);(function(x){setTimeout(function(){x.remove()},3600)})(s)}
@@ -228,7 +244,7 @@ function renderLevels(box,key,names,pick){
 }
 function rate(good,total){var r=good/total;return r>=.85?3:(r>=.6?2:(r>=.35?1:0))}
 function resultPanel(p,st,key,i,count,again,next,menu){
-  p.hidden=false;
+  p.hidden=false;sfx(st===0?'bad':'win');
   var msg=st===0?'حاول مرة أخرى، أنت قريب!':(st===3?'ممتاز! أنت بطل':'أحسنت!');
   var h='<div class="big">'+(st===0?'💪':(st===3?'🏆':'👏'))+'</div><div>'+msg+'</div><div class="stars">'+starsTxt(st)+'</div>';
   if(st>0&&i+1<count)h+='<button class="btn" id="rnext" type="button">المرحلة التالية ⬅</button>';
@@ -309,7 +325,7 @@ function wordsRender(){
   if(W.q>=WN)return wordsEnd();
   var L=WLV[W.lv],it=W.order[W.q];W.cur=it;W.tried=false;W.busy=false;
   $('#wprog').textContent='المرحلة '+(W.lv+1)+' · '+(W.q+1)+' / '+WN;
-  $('#wword').textContent=L.hide?(W.mode==='ar'?'اسمع':'Listen'):wordOf(it);
+  $('#wword').textContent=(L.hide&&canSpeak(W.mode))?(W.mode==='ar'?'اسمع':'Listen'):wordOf(it);
   var others=shuffle(W.pool.filter(function(x){return x!==it}));
   if(others.length<L.o-1)others=others.concat(shuffle(ITEMS.filter(function(x){return x!==it&&others.indexOf(x)<0})));
   var opts=shuffle(others.slice(0,L.o-1).concat([it]));
@@ -326,9 +342,9 @@ function wordsPick(btn,o){
   if(o===W.cur){
     W.busy=true;btn.classList.add('ok');
     if(!W.tried)W.good++;
-    if(W.mode==='ar')praise();else speak('Great job','en');
+    if(W.mode==='ar')praise();else{sfx('ok');speak('Great job','en')}
     setTimeout(function(){W.q++;wordsRender()},1100);
-  }else{W.tried=true;btn.classList.add('bad');setTimeout(function(){btn.classList.remove('bad')},400);speak(spokenOf(W.cur),W.mode)}
+  }else{W.tried=true;sfx('bad');btn.classList.add('bad');setTimeout(function(){btn.classList.remove('bad')},400);speak(spokenOf(W.cur),W.mode)}
 }
 function wordsEnd(){
   $('#wplay').hidden=true;var st=rate(W.good,WN);lvSave(wkey(),W.lv,st);
@@ -358,11 +374,11 @@ function memoryStart(i){
 function memProg(){$('#mprog').textContent='المرحلة '+(M.lv+1)+'   ·   الحركات: '+M.moves+'   ·   الأزواج: '+M.found+' / '+M.pairs}
 function memFlip(b){
   if(M.lock||b.classList.contains('up')||b.classList.contains('done'))return;
-  b.classList.add('up');b.textContent=b.getAttribute('data-e');
+  b.classList.add('up');sfx('flip');b.textContent=b.getAttribute('data-e');
   if(!M.first){M.first=b;return}
   var a=M.first;M.first=null;M.moves++;
   if(a.getAttribute('data-e')===b.getAttribute('data-e')){
-    a.classList.remove('up');b.classList.remove('up');a.classList.add('done');b.classList.add('done');M.found++;memProg();
+    a.classList.remove('up');b.classList.remove('up');a.classList.add('done');b.classList.add('done');M.found++;memProg();sfx('pop');
     if(M.found===M.pairs)setTimeout(memoryEnd,700);
   }else{
     M.lock=true;memProg();
@@ -436,7 +452,7 @@ function bubblePick(e,n){
   if(n===B.ans){
     B.busy=true;e.classList.add('pop');if(!B.tried)B.good++;
     praise();setTimeout(function(){B.q++;bubbleNext()},700);
-  }else{B.tried=true;e.classList.add('pop');setTimeout(function(){e.style.visibility='hidden'},280);speak('حَاوِلْ مَرَّةً أُخْرَى','ar')}
+  }else{B.tried=true;sfx('bad');e.classList.add('pop');setTimeout(function(){e.style.visibility='hidden'},280);speak('حَاوِلْ مَرَّةً أُخْرَى','ar')}
 }
 function bubbleEnd(){
   $('#bq').hidden=true;$('#barea').hidden=true;var st=rate(B.good,WN);lvSave('b',B.lv,st);
@@ -532,7 +548,7 @@ function floodFill(x,y,hex){
 function drawInit(){
   var wrap=$('#cvwrap');
   if(!inited){
-    inited=true;cx=cv.getContext('2d',{willReadFrequently:true,desynchronized:true});
+    inited=true;cx=cv.getContext('2d',{willReadFrequently:true});
     var pg=$('#pages');PAGES.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p[1];b.setAttribute('data-p',p[0]);b.onclick=function(){D.page=p[0];markPages();loadPage(D.page)};pg.appendChild(b)});
     var pal=$('#pal');COLORS.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='sw';b.style.background=c;b.setAttribute('data-c',c);b.onclick=function(){D.color=c;if(D.tool==='erase')setTool('brush');markPal()};pal.appendChild(b)});
     $$('#tools [data-t]').forEach(function(b){b.onclick=function(){setTool(b.getAttribute('data-t'))}});
