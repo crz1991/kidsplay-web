@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ألعاب الصغار</title>
+<title>Kids Play Multi</title>
 <style>
 :root{--ink:#1E2A4A;--sky:#DDF1FF;--card:#FFFFFF;--coral:#FF6B6B;--sun:#FFC93C;--mint:#27B79F;--violet:#7C5CFF;--pink:#FF8AC4;--line:#B9D9F0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 <div id="app">
   <header class="top">
     <button class="back btn" id="backBtn" type="button" hidden>🏠 الرئيسية</button>
-    <h1 id="title">ألعاب الصغار</h1>
+    <h1 id="title">Kids Play Multi</h1>
     <span class="pill starcount">⭐ 0</span>
   </header>
 
@@ -242,7 +242,7 @@ function resultPanel(p,st,key,i,count,again,next,menu){
 
 /* التنقل: زر الرجوع لا يخرج من التطبيق أبدًا */
 var cur='home';
-var TITLES={home:'ألعاب الصغار',words:'اسمع واختر',memory:'لعبة الذاكرة',bubbles:'فقاعات الأرقام',draw:'رسم وتلوين'};
+var TITLES={home:'Kids Play Multi',words:'اسمع واختر',memory:'لعبة الذاكرة',bubbles:'فقاعات الأرقام',draw:'رسم وتلوين'};
 function show(name){
   cur=name;
   $$('.screen').forEach(function(s){s.hidden=s.id!=='s-'+name});
