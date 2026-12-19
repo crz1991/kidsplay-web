@@ -83,6 +83,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 </style>
 </head>
 <body>
+<div id="boot" style="position:fixed;z-index:99;top:0;left:0;right:0;background:#B3261E;color:#fff;font:15px/1.5 system-ui,sans-serif;padding:8px 12px;text-align:center">جارٍ تشغيل الألعاب… نسخة ١٠</div>
+<script>window.onerror=function(m,u,l){var b=document.getElementById('boot');if(b){b.hidden=false;b.textContent='⚠ تعذر تشغيل الألعاب: '+m+' (سطر '+l+') · نسخة ١٠'}};</script>
 <div id="app">
   <header class="top">
     <button class="back btn" id="backBtn" type="button" hidden>🏠 الرئيسية</button>
@@ -605,14 +607,4 @@ function bindDraw(){
     cx.strokeStyle=D.tool==='erase'?'#fff':D.color;cx.lineWidth=D.tool==='erase'?D.size*1.6:D.size;cx.lineCap='round';cx.lineJoin='round';
     var evs=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];if(!evs.length)evs=[e];
     cx.beginPath();cx.moveTo(lx,ly);
-    for(var q=0;q<evs.length;q++){var p=pos(evs[q]);cx.lineTo(p[0],p[1]);lx=p[0];ly=p[1]}
-    cx.stroke();
-  });
-  function end(){drawing=false}
-  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-}
-
-/* ===== وقت اللعب والوالدان ===== */
-function dayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-var used=store.get('kp_use_'+dayKey(),0);
-functio
+    for(var q=0;q<evs.length;q++
