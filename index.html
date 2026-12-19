@@ -197,23 +197,17 @@ function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function toast(t){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},1400)}
 /* ===== الصوت: نطق الجوال إن وجد + نغمات مستقلة تعمل على كل جهاز ===== */
-var TTS={voices:[],has:{ar:false,en:false}};
-function loadVoices(){try{var v=speechSynthesis.getVoices()||[];TTS.voices=v;TTS.has.ar=v.some(function(x){return /^ar/i.test(x.lang)});TTS.has.en=v.some(function(x){return /^en/i.test(x.lang)})}catch(e){}}
-try{if(window.speechSynthesis){loadVoices();if('onvoiceschanged' in speechSynthesis)speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,800);setTimeout(loadVoices,2500)}}catch(e){}
-function canSpeak(l){return !!(window.speechSynthesis&&TTS.has[l==='ar'?'ar':'en'])}
-function voiceFor(l){var re=l==='ar'?/^ar/i:/^en/i,best=null;TTS.voices.forEach(function(v){if(re.test(v.lang)&&(!best||(l==='en'&&/en[-_]US/i.test(v.lang))||(l==='ar'&&/ar[-_]SA/i.test(v.lang))))best=v});return best}
-function speak(t,l){setTimeout(function(){try{
-  if(!canSpeak(l))return;
-  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel()}
-  var u=new SpeechSynthesisUtterance(t),v=voiceFor(l);if(v){u.voice=v;u.lang=v.lang}else u.lang=l==='ar'?'ar-SA':'en-US';
-  u.rate=.85;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}},120)}
+/* النطق كما كان يعمل: نرسل النص مع اللغة ونترك الجهاز يختار صوته. لا نشترط وجود قائمة أصوات. */
+function canSpeak(l){return !!window.speechSynthesis}
+function speak(t,l){setTimeout(function(){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=l==='ar'?'ar-SA':'en-US';u.rate=.8;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}},60)}
+function say2(ar,en){speak(ar,'ar')}
 var AC=null;
 function audioCtx(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state==='suspended')AC.resume()}catch(e){}return AC}
 function tone(f,d,t0,type,vol){var a=audioCtx();if(!a)return;try{var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(t0||0);o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+0.05)}catch(e){}}
 function sfx(k){if(k==='ok'){tone(660,.14,0);tone(880,.14,.12);tone(1175,.22,.24)}else if(k==='bad'){tone(220,.22,0,'triangle',.22);tone(165,.26,.15,'triangle',.22)}else if(k==='win'){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.2,i*.11)})}else if(k==='pop'){tone(900,.07,0,'sine',.2);tone(1300,.08,.05,'sine',.18)}else if(k==='flip'){tone(520,.06,0,'sine',.15)}}
 ['pointerdown','touchstart','click','keydown'].forEach(function(ev){document.addEventListener(ev,function(){audioCtx()},{once:true,passive:true})});
 function arN(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
-function praise(){sfx('ok');var a=['أَحْسَنْت','مُمْتَاز','رَائِع','بِرَافُو'];speak(a[rnd(0,3)],'ar')}
+function praise(){sfx('ok');var a=['أَحْسَنْت','مُمْتَاز','رَائِع','بِرَافُو'],e=['Great','Well done','Awesome','Bravo'],k=rnd(0,3);say2(a[k],e[k])}
 function confetti(){
   var e=['⭐','🎉','✨','🎈','🌟'];
   for(var i=0;i<26;i++){var s=document.createElement('span');s.className='cf';s.textContent=e[i%5];s.style.left=rnd(2,94)+'%';s.style.setProperty('--t',(1.6+Math.random()*1.4).toFixed(1)+'s');s.style.setProperty('--r',rnd(-360,360)+'deg');s.style.animationDelay=(Math.random()*.5).toFixed(2)+'s';document.body.appendChild(s);(function(x){setTimeout(function(){x.remove()},3600)})(s)}
@@ -419,11 +413,11 @@ function bubbleNext(){
   var L=BL[B.lv];B.tried=false;B.busy=false;
   var t=L.t;if(t==='mix')t=Math.random()<.5?'add':'sub';else if(t==='all'){var r=Math.random();t=r<.3?'add':(r<.6?'sub':'mul')}
   var txt,say,ans,a,b,near=false;
-  if(t==='num'){ans=rnd(1,L.max);txt='اضغط على الرقم '+ans;say=txt}
-  else if(t==='add'){var mx=t===L.t?L.max:Math.min(L.max,30);a=rnd(1,Math.max(1,Math.min(mx-1,Math.ceil(mx*.7))));b=rnd(1,Math.max(1,mx-a));ans=a+b;txt=a+' + '+b+' = ?';say='كم ناتج '+a+' زائد '+b}
-  else if(t==='sub'){var my=Math.min(L.max,30);a=rnd(2,my);b=rnd(1,Math.min(a,Math.max(5,Math.ceil(my*.6))));ans=a-b;txt=a+' − '+b+' = ?';say='كم ناتج '+a+' ناقص '+b}
-  else{var hi=L.t==='all'?9:(L.lvl<80?Math.min(9,3+Math.ceil(L.s/2)+2):10);a=rnd(2,hi);b=rnd(2,L.lvl<80?6+L.s%5:10);ans=a*b;near=true;txt=a+' × '+b+' = ?';say='كم ناتج '+a+' ضرب '+b}
-  B.ans=ans;var q=$('#bq');q.textContent=txt;q.style.direction=t==='num'?'rtl':'ltr';speak(say,'ar');
+  if(t==='num'){ans=rnd(1,L.max);txt='اضغط على الرقم '+ans;say=[txt,'Tap number '+ans]}
+  else if(t==='add'){var mx=t===L.t?L.max:Math.min(L.max,30);a=rnd(1,Math.max(1,Math.min(mx-1,Math.ceil(mx*.7))));b=rnd(1,Math.max(1,mx-a));ans=a+b;txt=a+' + '+b+' = ?';say=['كم ناتج '+a+' زائد '+b,'What is '+a+' plus '+b]}
+  else if(t==='sub'){var my=Math.min(L.max,30);a=rnd(2,my);b=rnd(1,Math.min(a,Math.max(5,Math.ceil(my*.6))));ans=a-b;txt=a+' − '+b+' = ?';say=['كم ناتج '+a+' ناقص '+b,'What is '+a+' minus '+b]}
+  else{var hi=L.t==='all'?9:(L.lvl<80?Math.min(9,3+Math.ceil(L.s/2)+2):10);a=rnd(2,hi);b=rnd(2,L.lvl<80?6+L.s%5:10);ans=a*b;near=true;txt=a+' × '+b+' = ?';say=['كم ناتج '+a+' ضرب '+b,'What is '+a+' times '+b]}
+  B.ans=ans;var q=$('#bq');q.textContent=txt;q.style.direction=t==='num'?'rtl':'ltr';say2(say[0],say[1]);
   var lo=t==='num'?1:0,nums=[ans],guard=0,top=Math.max(L.max,ans);
   while(nums.length<L.c&&guard++<300){var x=near?ans+rnd(-12,12):rnd(lo,top);if(x>=lo&&nums.indexOf(x)<0)nums.push(x)}
   nums=shuffle(nums);
@@ -452,7 +446,7 @@ function bubblePick(e,n){
   if(n===B.ans){
     B.busy=true;e.classList.add('pop');if(!B.tried)B.good++;
     praise();setTimeout(function(){B.q++;bubbleNext()},700);
-  }else{B.tried=true;sfx('bad');e.classList.add('pop');setTimeout(function(){e.style.visibility='hidden'},280);speak('حَاوِلْ مَرَّةً أُخْرَى','ar')}
+  }else{B.tried=true;sfx('bad');e.classList.add('pop');setTimeout(function(){e.style.visibility='hidden'},280);say2('حَاوِلْ مَرَّةً أُخْرَى','Try again')}
 }
 function bubbleEnd(){
   $('#bq').hidden=true;$('#barea').hidden=true;var st=rate(B.good,WN);lvSave('b',B.lv,st);
